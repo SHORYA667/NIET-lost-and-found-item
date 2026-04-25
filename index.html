@@ -1,0 +1,2714 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIET Lost & Found Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --niet-blue: #1a3a6e;
+        --niet-blue-mid: #2a5298;
+        --niet-blue-light: #3b6fd4;
+        --niet-accent: #f59e0b;
+        --niet-accent-warm: #ef8c00;
+        --niet-success: #16a34a;
+        --niet-danger: #dc2626;
+        --niet-bg: #f0f4fc;
+        --niet-card: #ffffff;
+        --niet-text: #0f1729;
+        --niet-muted: #4a5568;
+        --niet-border: #d1ddf5;
+        --niet-tag-bg: #e8effc;
+        --font-head: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+      body {
+        font-family: var(--font-body);
+        background: var(--niet-bg);
+        color: var(--niet-text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        background: var(--niet-blue);
+        padding: 0 1.5rem;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(26, 58, 110, 0.35);
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .nav-logo {
+        width: 32px;
+        height: 32px;
+        background: var(--niet-accent);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .nav-title {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        letter-spacing: 0.3px;
+      }
+      .nav-title span {
+        color: var(--niet-accent);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-btn {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.75);
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 400;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .nav-btn.cta {
+        background: var(--niet-accent);
+        color: #fff;
+        font-weight: 500;
+        margin-left: 8px;
+      }
+      .nav-btn.cta:hover {
+        background: var(--niet-accent-warm);
+      }
+      .nav-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--niet-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* PAGES */
+      .page {
+        display: none;
+        animation: fadeIn 0.25s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* HOME */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--niet-blue) 0%,
+          var(--niet-blue-mid) 60%,
+          #1e4fa0 100%
+        );
+        padding: 3.5rem 1.5rem 5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-size: 12px;
+        color: var(--niet-accent);
+        font-weight: 500;
+        margin-bottom: 1.2rem;
+        letter-spacing: 0.5px;
+      }
+      .hero h1 {
+        font-family: var(--font-head);
+        font-size: clamp(26px, 5vw, 42px);
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.15;
+        margin-bottom: 0.9rem;
+        letter-spacing: -0.5px;
+      }
+      .hero h1 span {
+        color: var(--niet-accent);
+      }
+      .hero p {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-hero-lost {
+        background: #fff;
+        color: var(--niet-blue);
+        border: none;
+        border-radius: 10px;
+        padding: 13px 28px;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .btn-hero-lost:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+      .btn-hero-found {
+        background: var(--niet-accent);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 28px;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .btn-hero-found:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-top: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .hero-stat {
+        text-align: center;
+      }
+      .hero-stat-n {
+        font-family: var(--font-head);
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .hero-stat-l {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.55);
+        margin-top: 2px;
+        font-weight: 300;
+      }
+
+      .home-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 1.5rem 2rem;
+      }
+      .section-title {
+        font-family: var(--font-head);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--niet-text);
+        margin: 2rem 0 1rem;
+      }
+      .wave {
+        background: var(--niet-bg);
+        height: 40px;
+        margin-top: -38px;
+        border-radius: 40px 40px 0 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* QUICK STATS ROW */
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+      .stat-card {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .stat-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+      .stat-icon.blue {
+        background: #e8effc;
+      }
+      .stat-icon.amber {
+        background: #fef3c7;
+      }
+      .stat-icon.green {
+        background: #dcfce7;
+      }
+      .stat-icon.red {
+        background: #fee2e2;
+      }
+      .stat-val {
+        font-family: var(--font-head);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--niet-text);
+      }
+      .stat-lbl {
+        font-size: 11px;
+        color: var(--niet-muted);
+        margin-top: 1px;
+      }
+
+      /* RECENT ITEMS */
+      .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .item-card {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .item-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(26, 58, 110, 0.1);
+        border-color: var(--niet-blue-light);
+      }
+      .item-img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        background: #e8effc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        position: relative;
+      }
+      .item-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: var(--font-head);
+      }
+      .item-badge.lost {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .item-badge.found {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .item-body {
+        padding: 0.8rem 1rem;
+      }
+      .item-title {
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--niet-text);
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .item-loc {
+        font-size: 12px;
+        color: var(--niet-muted);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 6px;
+      }
+      .item-tags {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        background: var(--niet-tag-bg);
+        color: var(--niet-blue-mid);
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: 20px;
+      }
+      .item-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+      }
+      .item-time {
+        font-size: 11px;
+        color: var(--niet-muted);
+      }
+      .karma-chip {
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 20px;
+      }
+      .high-value-blur {
+        filter: blur(6px);
+        transition: filter 0.3s;
+      }
+
+      /* FEED */
+      .feed-wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.2rem 1.5rem 2rem;
+      }
+      .feed-controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 1.2rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .toggle-group {
+        display: flex;
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .toggle-btn {
+        border: none;
+        background: none;
+        padding: 8px 18px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--niet-muted);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .toggle-btn.active {
+        background: var(--niet-blue);
+        color: #fff;
+        font-weight: 500;
+      }
+      .filter-select {
+        border: 0.5px solid var(--niet-border);
+        background: var(--niet-card);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--niet-text);
+        cursor: pointer;
+      }
+      .search-box {
+        flex: 1;
+        min-width: 160px;
+        border: 0.5px solid var(--niet-border);
+        background: var(--niet-card);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--niet-text);
+      }
+      .search-box:focus,
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--niet-blue-light);
+      }
+
+      /* REPORT FORM */
+      .form-wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .form-card {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .form-header {
+        background: var(--niet-blue);
+        padding: 1.2rem 1.5rem;
+      }
+      .form-header h2 {
+        font-family: var(--font-head);
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .form-header p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 3px;
+      }
+      .step-progress {
+        display: flex;
+        gap: 6px;
+        padding: 1rem 1.5rem;
+        border-bottom: 0.5px solid var(--niet-border);
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .step-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .step-dot.done {
+        background: var(--niet-success);
+        color: #fff;
+      }
+      .step-dot.active {
+        background: var(--niet-blue);
+        color: #fff;
+      }
+      .step-dot.pending {
+        background: var(--niet-border);
+        color: var(--niet-muted);
+      }
+      .step-lbl {
+        color: var(--niet-muted);
+      }
+      .step.active .step-lbl {
+        color: var(--niet-blue);
+        font-weight: 600;
+      }
+      .step-divider {
+        flex: 1;
+        height: 1px;
+        background: var(--niet-border);
+      }
+      .form-body {
+        padding: 1.5rem;
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+      .form-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--niet-text);
+        margin-bottom: 6px;
+        display: block;
+      }
+      .form-input {
+        width: 100%;
+        border: 0.5px solid var(--niet-border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: var(--niet-text);
+        background: var(--niet-card);
+        transition: border-color 0.2s;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--niet-blue-light);
+        box-shadow: 0 0 0 3px rgba(59, 111, 212, 0.1);
+      }
+      textarea.form-input {
+        min-height: 80px;
+        resize: vertical;
+      }
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .cat-btn {
+        border: 0.5px solid var(--niet-border);
+        background: var(--niet-card);
+        border-radius: 10px;
+        padding: 10px 8px;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s;
+        font-size: 11px;
+        color: var(--niet-muted);
+        font-family: var(--font-body);
+      }
+      .cat-btn .cat-icon {
+        font-size: 22px;
+        margin-bottom: 4px;
+      }
+      .cat-btn:hover {
+        border-color: var(--niet-blue-light);
+        color: var(--niet-blue);
+      }
+      .cat-btn.selected {
+        border-color: var(--niet-blue);
+        background: var(--niet-tag-bg);
+        color: var(--niet-blue);
+        font-weight: 500;
+      }
+      .upload-zone {
+        border: 1.5px dashed var(--niet-border);
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: var(--niet-bg);
+      }
+      .upload-zone:hover {
+        border-color: var(--niet-blue-light);
+        background: var(--niet-tag-bg);
+      }
+      .upload-zone-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+      .upload-zone p {
+        font-size: 13px;
+        color: var(--niet-muted);
+      }
+      .ai-tags-box {
+        background: var(--niet-tag-bg);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 10px;
+      }
+      .ai-tags-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--niet-blue);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .ai-tags-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .ai-tag {
+        background: #fff;
+        border: 0.5px solid var(--niet-blue-light);
+        color: var(--niet-blue-mid);
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .form-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-top: 0.5px solid var(--niet-border);
+        background: var(--niet-bg);
+      }
+      .btn-prev {
+        background: none;
+        border: 0.5px solid var(--niet-border);
+        border-radius: 8px;
+        padding: 8px 18px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        cursor: pointer;
+        color: var(--niet-muted);
+        transition: all 0.2s;
+      }
+      .btn-prev:hover {
+        border-color: var(--niet-muted);
+        color: var(--niet-text);
+      }
+      .btn-next {
+        background: var(--niet-blue);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn-next:hover {
+        background: var(--niet-blue-mid);
+      }
+      .btn-submit {
+        background: var(--niet-success);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* PROFILE */
+      .profile-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .profile-header {
+        background: var(--niet-blue);
+        border-radius: 16px;
+        padding: 1.8rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .profile-header::before {
+        content: "";
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .profile-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--niet-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        flex-shrink: 0;
+      }
+      .profile-info h2 {
+        font-family: var(--font-head);
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .profile-info p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 2px;
+      }
+      .karma-badge {
+        background: var(--niet-accent);
+        color: #fff;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px;
+        margin-bottom: 1.2rem;
+      }
+      .cert-card {
+        background: linear-gradient(135deg, #fff7ed, #fef3c7);
+        border: 0.5px solid #fcd34d;
+        border-radius: 12px;
+        padding: 0.9rem;
+        text-align: center;
+      }
+      .cert-icon {
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+      .cert-name {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        color: #92400e;
+      }
+      .cert-desc {
+        font-size: 11px;
+        color: #a16207;
+        margin-top: 2px;
+      }
+      .my-posts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .my-post-row {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .my-post-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        background: var(--niet-tag-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .my-post-info {
+        flex: 1;
+      }
+      .my-post-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--niet-text);
+      }
+      .my-post-sub {
+        font-size: 12px;
+        color: var(--niet-muted);
+        margin-top: 2px;
+      }
+      .status-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+      .status-pill.active {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .status-pill.resolved {
+        background: #e8effc;
+        color: var(--niet-blue-mid);
+      }
+      .status-pill.pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      /* LEADERBOARD */
+      .lb-wrap {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .lb-podium {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+        align-items: flex-end;
+      }
+      .podium-card {
+        flex: 1;
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 14px;
+        padding: 1rem 0.8rem;
+        text-align: center;
+        position: relative;
+      }
+      .podium-card.first {
+        border-color: #fcd34d;
+        background: linear-gradient(160deg, #fff7ed, #fffbeb);
+      }
+      .podium-rank {
+        font-family: var(--font-head);
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .podium-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 auto 6px;
+      }
+      .podium-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--niet-text);
+      }
+      .podium-karma {
+        font-size: 12px;
+        color: var(--niet-muted);
+        margin-top: 2px;
+      }
+      .lb-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .lb-row {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 12px;
+        padding: 0.8rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .lb-rank {
+        font-family: var(--font-head);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--niet-muted);
+        width: 24px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .lb-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .lb-info {
+        flex: 1;
+      }
+      .lb-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--niet-text);
+      }
+      .lb-sub {
+        font-size: 11px;
+        color: var(--niet-muted);
+        margin-top: 1px;
+      }
+      .lb-karma {
+        font-family: var(--font-head);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--niet-accent-warm);
+      }
+      .lb-bar-wrap {
+        width: 80px;
+        background: #e8effc;
+        border-radius: 20px;
+        height: 5px;
+        margin-top: 4px;
+      }
+      .lb-bar {
+        height: 5px;
+        border-radius: 20px;
+        background: var(--niet-accent);
+      }
+
+      /* ADMIN */
+      .admin-wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+      .admin-stat {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+      .admin-stat-n {
+        font-family: var(--font-head);
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--niet-text);
+      }
+      .admin-stat-l {
+        font-size: 12px;
+        color: var(--niet-muted);
+        margin-top: 2px;
+      }
+      .admin-stat-trend {
+        font-size: 11px;
+        color: var(--niet-success);
+        margin-top: 4px;
+        font-weight: 500;
+      }
+      .admin-table {
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .admin-table-head {
+        display: flex;
+        padding: 0.7rem 1rem;
+        background: var(--niet-bg);
+        border-bottom: 0.5px solid var(--niet-border);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--niet-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        gap: 8px;
+      }
+      .admin-row {
+        display: flex;
+        align-items: center;
+        padding: 0.8rem 1rem;
+        border-bottom: 0.5px solid var(--niet-border);
+        gap: 8px;
+        font-size: 13px;
+      }
+      .admin-row:last-child {
+        border-bottom: none;
+      }
+      .col-id {
+        width: 60px;
+        flex-shrink: 0;
+        color: var(--niet-muted);
+        font-size: 11px;
+      }
+      .col-item {
+        flex: 2;
+        font-weight: 500;
+        color: var(--niet-text);
+      }
+      .col-user {
+        flex: 1.5;
+        color: var(--niet-muted);
+        font-size: 12px;
+      }
+      .col-loc {
+        flex: 1.5;
+        color: var(--niet-muted);
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .col-status {
+        width: 80px;
+        flex-shrink: 0;
+      }
+      .col-actions {
+        width: 100px;
+        flex-shrink: 0;
+        display: flex;
+        gap: 4px;
+      }
+      .action-btn {
+        border: none;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+      }
+      .action-btn.approve {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .action-btn.reject {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .action-btn.resolve {
+        background: var(--niet-tag-bg);
+        color: var(--niet-blue-mid);
+      }
+
+      /* MODAL */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 41, 0.55);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        backdrop-filter: blur(2px);
+        animation: fadeIn 0.2s;
+      }
+      .modal-box {
+        background: var(--niet-card);
+        border-radius: 18px;
+        max-width: 460px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: slideUp 0.25s ease;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .modal-header {
+        padding: 1.2rem 1.5rem;
+        border-bottom: 0.5px solid var(--niet-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .modal-header h3 {
+        font-family: var(--font-head);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--niet-muted);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-close:hover {
+        background: var(--niet-bg);
+      }
+      .modal-body {
+        padding: 1.5rem;
+      }
+      .modal-item-img {
+        width: 100%;
+        height: 180px;
+        background: #e8effc;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        margin-bottom: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .verify-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(26, 58, 110, 0.85);
+        color: #fff;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .modal-item-title {
+        font-family: var(--font-head);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .modal-detail-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 0.5rem;
+        font-size: 13px;
+      }
+      .modal-detail-label {
+        color: var(--niet-muted);
+        width: 80px;
+        flex-shrink: 0;
+      }
+      .modal-detail-val {
+        color: var(--niet-text);
+        font-weight: 500;
+        flex: 1;
+      }
+      .verify-section {
+        background: #fef3c7;
+        border: 0.5px solid #fcd34d;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      .verify-section h4 {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 700;
+        color: #92400e;
+        margin-bottom: 0.5rem;
+      }
+      .verify-q {
+        font-size: 13px;
+        color: #7c5a00;
+        margin-bottom: 0.7rem;
+      }
+      .chat-btn {
+        width: 100%;
+        background: var(--niet-blue);
+        border: none;
+        border-radius: 10px;
+        padding: 11px;
+        color: #fff;
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .chat-btn:hover {
+        background: var(--niet-blue-mid);
+      }
+
+      /* CHAT */
+      .chat-wrap {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 56px);
+      }
+      .chat-header {
+        background: var(--niet-card);
+        border-bottom: 0.5px solid var(--niet-border);
+        padding: 0.8rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .chat-back {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--niet-blue);
+      }
+      .chat-info h3 {
+        font-family: var(--font-head);
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .chat-info p {
+        font-size: 12px;
+        color: var(--niet-muted);
+      }
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: var(--niet-bg);
+      }
+      .msg {
+        max-width: 75%;
+        padding: 0.7rem 1rem;
+        border-radius: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .msg.sent {
+        align-self: flex-end;
+        background: var(--niet-blue);
+        color: #fff;
+        border-bottom-right-radius: 4px;
+      }
+      .msg.recv {
+        align-self: flex-start;
+        background: var(--niet-card);
+        border: 0.5px solid var(--niet-border);
+        border-bottom-left-radius: 4px;
+      }
+      .msg-time {
+        font-size: 10px;
+        opacity: 0.6;
+        margin-top: 3px;
+        text-align: right;
+      }
+      .chat-input-bar {
+        background: var(--niet-card);
+        border-top: 0.5px solid var(--niet-border);
+        padding: 0.8rem 1rem;
+        display: flex;
+        gap: 8px;
+      }
+      .chat-input {
+        flex: 1;
+        border: 0.5px solid var(--niet-border);
+        border-radius: 20px;
+        padding: 9px 14px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        background: var(--niet-bg);
+      }
+      .chat-input:focus {
+        outline: none;
+        border-color: var(--niet-blue-light);
+      }
+      .chat-send {
+        background: var(--niet-blue);
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fff;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+
+      /* NOTIFICATION */
+      .notif-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--niet-blue);
+        color: #fff;
+        border-radius: 12px;
+        padding: 0.9rem 1.2rem;
+        font-size: 13px;
+        z-index: 300;
+        max-width: 280px;
+        box-shadow: 0 8px 24px rgba(26, 58, 110, 0.3);
+        animation: slideIn 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .notif-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      /* AUTH GATE */
+      .auth-gate {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 41, 0.7);
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        backdrop-filter: blur(4px);
+      }
+      .auth-box {
+        background: var(--niet-card);
+        border-radius: 18px;
+        max-width: 380px;
+        width: 100%;
+        padding: 2rem;
+        text-align: center;
+        animation: slideUp 0.3s ease;
+      }
+      .auth-logo {
+        width: 56px;
+        height: 56px;
+        background: var(--niet-blue);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 20px;
+        color: #fff;
+        margin: 0 auto 1rem;
+      }
+      .auth-box h2 {
+        font-family: var(--font-head);
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 0.4rem;
+      }
+      .auth-box p {
+        font-size: 13px;
+        color: var(--niet-muted);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+      .auth-input {
+        width: 100%;
+        border: 0.5px solid var(--niet-border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        margin-bottom: 0.8rem;
+        background: var(--niet-bg);
+        color: var(--niet-text);
+      }
+      .auth-input:focus {
+        outline: none;
+        border-color: var(--niet-blue-light);
+      }
+      .auth-btn {
+        width: 100%;
+        background: var(--niet-blue);
+        border: none;
+        border-radius: 10px;
+        padding: 11px;
+        font-family: var(--font-head);
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .auth-btn:hover {
+        background: var(--niet-blue-mid);
+      }
+      .auth-note {
+        font-size: 11px;
+        color: var(--niet-muted);
+        margin-top: 0.8rem;
+      }
+
+      /* AI LOADING */
+      .ai-loading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--niet-blue);
+        padding: 0.5rem 0;
+      }
+      .ai-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--niet-blue);
+        animation: pulse 1.2s ease infinite;
+      }
+      .ai-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .ai-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+
+      /* MISC */
+      .page-title-bar {
+        background: var(--niet-card);
+        border-bottom: 0.5px solid var(--niet-border);
+        padding: 0.9rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .page-title-bar h2 {
+        font-family: var(--font-head);
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .page-title-bar p {
+        font-size: 12px;
+        color: var(--niet-muted);
+        margin-top: 2px;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--niet-muted);
+      }
+      .empty-state-icon {
+        font-size: 48px;
+        margin-bottom: 1rem;
+      }
+      .empty-state p {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-brand" onclick="showPage('home')">
+        <div class="nav-logo">N</div>
+        <div class="nav-title">NIET <span>Lost & Found</span></div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showPage('home', this)">
+          Home
+        </button>
+        <button class="nav-btn" onclick="showPage('feed', this)">Browse</button>
+        <button class="nav-btn" onclick="showPage('leaderboard', this)">
+          Leaderboard
+        </button>
+        <button class="nav-btn" onclick="showPage('profile', this)">
+          My Profile
+        </button>
+        <button class="nav-btn" onclick="showPage('admin', this)">Admin</button>
+        <button class="nav-btn cta" onclick="showPage('report', this)">
+          + Report Item
+        </button>
+        <div class="nav-avatar" onclick="showPage('profile')">RS</div>
+      </div>
+    </nav>
+
+    <!-- ===== HOME ===== -->
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-badge">
+            📍 NIET – Knowledge Park II, Greater Noida
+          </div>
+          <h1>
+            Lost Something on <span>Campus?</span><br />We'll Help You Find It.
+          </h1>
+          <p>
+            Your trusted peer-powered Lost & Found system for NIET students.
+            Report, search, and recover items securely — no phone numbers
+            needed.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero-lost" onclick="showReport('lost')">
+              😔 I Lost Something
+            </button>
+            <button class="btn-hero-found" onclick="showReport('found')">
+              🎉 I Found Something
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-n">247</div>
+              <div class="hero-stat-l">Items Recovered</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-n">1,840</div>
+              <div class="hero-stat-l">Students Helped</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-n">94%</div>
+              <div class="hero-stat-l">Return Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wave"></div>
+      <div class="home-content">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon blue">📦</div>
+            <div>
+              <div class="stat-val">12</div>
+              <div class="stat-lbl">Active Lost Reports</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">✅</div>
+            <div>
+              <div class="stat-val">8</div>
+              <div class="stat-lbl">Found This Week</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">⏳</div>
+            <div>
+              <div class="stat-val">5</div>
+              <div class="stat-lbl">Pending Claims</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">🔴</div>
+            <div>
+              <div class="stat-val">3</div>
+              <div class="stat-lbl">High-Value Items</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-title">Recent Reports</div>
+        <div class="items-grid" id="recent-grid"></div>
+        <div class="section-title" style="margin-top: 2rem">
+          📍 Hot Locations Today
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon blue">📚</div>
+            <div>
+              <div class="stat-val">5</div>
+              <div class="stat-lbl">Library</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">🍽️</div>
+            <div>
+              <div class="stat-val">4</div>
+              <div class="stat-lbl">Canteen</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">🖥️</div>
+            <div>
+              <div class="stat-val">3</div>
+              <div class="stat-lbl">B-Block Lab</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red">🚇</div>
+            <div>
+              <div class="stat-val">2</div>
+              <div class="stat-lbl">Metro Station</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FEED ===== -->
+    <div id="page-feed" class="page">
+      <div class="page-title-bar">
+        <div>
+          <h2>Browse Items</h2>
+          <p>All lost and found reports on NIET campus</p>
+        </div>
+      </div>
+      <div class="feed-wrap">
+        <div class="feed-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" onclick="toggleFeed('all', this)">
+              All
+            </button>
+            <button class="toggle-btn" onclick="toggleFeed('lost', this)">
+              Lost
+            </button>
+            <button class="toggle-btn" onclick="toggleFeed('found', this)">
+              Found
+            </button>
+          </div>
+          <input
+            class="search-box"
+            placeholder="🔍 Search items..."
+            oninput="filterFeed(this.value)"
+          />
+          <select class="filter-select" onchange="filterByLoc(this.value)">
+            <option value="">All Locations</option>
+            <option>Library</option>
+            <option>B-Block Lab</option>
+            <option>Canteen</option>
+            <option>Auditorium</option>
+            <option>Sports Ground</option>
+            <option>KP-II Metro</option>
+            <option>Parking Area</option>
+          </select>
+          <select class="filter-select" onchange="filterByCat(this.value)">
+            <option value="">All Categories</option>
+            <option>Electronics</option>
+            <option>Books</option>
+            <option>ID Cards</option>
+            <option>Accessories</option>
+            <option>Bags</option>
+            <option>Keys</option>
+            <option>Clothing</option>
+          </select>
+          <select class="filter-select">
+            <option>Latest First</option>
+            <option>Last 24 Hours</option>
+            <option>This Week</option>
+          </select>
+        </div>
+        <div class="items-grid" id="feed-grid"></div>
+      </div>
+    </div>
+
+    <!-- ===== REPORT ===== -->
+    <div id="page-report" class="page">
+      <div class="form-wrap">
+        <div class="form-card">
+          <div class="form-header">
+            <h2 id="report-form-title">Report a Lost Item</h2>
+            <p>Help your fellow students reunite with their belongings</p>
+          </div>
+          <div class="step-progress">
+            <div class="step active" id="step-1">
+              <div class="step-dot active">1</div>
+              <span class="step-lbl">Category</span>
+            </div>
+            <div class="step-divider"></div>
+            <div class="step" id="step-2">
+              <div class="step-dot pending">2</div>
+              <span class="step-lbl">Location</span>
+            </div>
+            <div class="step-divider"></div>
+            <div class="step" id="step-3">
+              <div class="step-dot pending">3</div>
+              <span class="step-lbl">Photo & AI Tags</span>
+            </div>
+            <div class="step-divider"></div>
+            <div class="step" id="step-4">
+              <div class="step-dot pending">4</div>
+              <span class="step-lbl">Details</span>
+            </div>
+          </div>
+          <div class="form-body" id="form-body"></div>
+          <div class="form-footer">
+            <button
+              class="btn-prev"
+              id="btn-prev"
+              onclick="prevStep()"
+              style="visibility: hidden"
+            >
+              ← Back
+            </button>
+            <button class="btn-next" id="btn-next" onclick="nextStep()">
+              Continue →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE ===== -->
+    <div id="page-profile" class="page">
+      <div class="profile-wrap">
+        <div class="profile-header">
+          <div class="profile-avatar">RS</div>
+          <div class="profile-info">
+            <h2>Rahul Sharma</h2>
+            <p>2200290100453 · CSE – 3rd Year</p>
+            <p style="font-size: 12px; color: rgba(255, 255, 255, 0.55)">
+              rahul.sharma@niet.co.in
+            </p>
+            <div class="karma-badge">⭐ 340 Karma Points · Campus Helper</div>
+          </div>
+        </div>
+        <div class="section-title">My Badges</div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-icon">🏅</div>
+            <div class="cert-name">Campus Helper</div>
+            <div class="cert-desc">3+ successful returns</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon">⚡</div>
+            <div class="cert-name">Quick Finder</div>
+            <div class="cert-desc">Returned within 2 hours</div>
+          </div>
+          <div class="cert-card" style="opacity: 0.45; filter: grayscale(1)">
+            <div class="cert-icon">🌟</div>
+            <div class="cert-name">Super Helper</div>
+            <div class="cert-desc">5+ returns needed</div>
+          </div>
+        </div>
+        <div class="section-title">My Posts</div>
+        <div class="my-posts-list" id="my-posts"></div>
+      </div>
+    </div>
+
+    <!-- ===== LEADERBOARD ===== -->
+    <div id="page-leaderboard" class="page">
+      <div class="page-title-bar">
+        <div>
+          <h2>🏆 Karma Leaderboard</h2>
+          <p>Top contributors this month – NIET campus</p>
+        </div>
+      </div>
+      <div class="lb-wrap">
+        <div class="lb-podium" id="lb-podium"></div>
+        <div class="section-title">Top 10 Contributors</div>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+    </div>
+
+    <!-- ===== ADMIN ===== -->
+    <div id="page-admin" class="page">
+      <div class="page-title-bar">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Manage posts, claims, and disputes</p>
+        </div>
+      </div>
+      <div class="admin-wrap">
+        <div class="admin-grid">
+          <div class="admin-stat">
+            <div class="admin-stat-n">47</div>
+            <div class="admin-stat-l">Total Posts</div>
+            <div class="admin-stat-trend">↑ 8 this week</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-n">12</div>
+            <div class="admin-stat-l">Pending Claims</div>
+            <div class="admin-stat-trend">↑ 3 today</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-n">5</div>
+            <div class="admin-stat-l">Open Disputes</div>
+            <div class="admin-stat-trend" style="color: #dc2626">
+              ↑ 2 unresolved
+            </div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-n">247</div>
+            <div class="admin-stat-l">Items Returned</div>
+            <div class="admin-stat-trend">94% success rate</div>
+          </div>
+        </div>
+        <div class="section-title">Recent Submissions</div>
+        <div class="admin-table">
+          <div class="admin-table-head">
+            <div class="col-id">ID</div>
+            <div class="col-item">Item</div>
+            <div class="col-user">Reported By</div>
+            <div class="col-loc">Location</div>
+            <div class="col-status">Status</div>
+            <div class="col-actions">Actions</div>
+          </div>
+          <div id="admin-rows"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHAT ===== -->
+    <div id="page-chat" class="page">
+      <div class="chat-wrap">
+        <div class="chat-header">
+          <button class="chat-back" onclick="showPage('feed')">←</button>
+          <div class="chat-info">
+            <h3>Ananya Singh</h3>
+            <p>Re: Black Laptop Bag – Library</p>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg recv">
+            Hi! I found a black laptop bag near the reference section. Is it
+            yours?
+            <div class="msg-time">10:32 AM</div>
+          </div>
+          <div class="msg sent">
+            Yes! It's a Dell bag with a red keychain.
+            <div class="msg-time">10:34 AM</div>
+          </div>
+          <div class="msg recv">
+            Correct! I'll hold it at the library reception. Bring your ID.
+            <div class="msg-time">10:35 AM</div>
+          </div>
+          <div class="msg sent">
+            Thank you so much! I'll be there by 2 PM.
+            <div class="msg-time">10:36 AM</div>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <input
+            class="chat-input"
+            id="chat-input"
+            placeholder="Type a message..."
+            onkeydown="if (event.key === 'Enter') sendMsg();"
+          />
+          <button class="chat-send" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div
+      class="modal-overlay"
+      id="modal"
+      style="display: none"
+      onclick="closeModal(event)"
+    >
+      <div class="modal-box" id="modal-box"></div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notif-toast" id="notif-toast" style="display: none">
+      <div class="notif-icon">🔔</div>
+      <div id="notif-text"></div>
+    </div>
+
+    <!-- Auth Gate -->
+    <div class="auth-gate" id="auth-gate">
+      <div class="auth-box">
+        <div class="auth-logo">N</div>
+        <h2>Welcome to NIET Lost & Found</h2>
+        <p>
+          Sign in with your college email to report, search, and recover lost
+          items on campus.
+        </p>
+        <input
+          class="auth-input"
+          id="auth-email"
+          placeholder="yourname@niet.co.in"
+          value="rahul.sharma@niet.co.in"
+        />
+        <input
+          class="auth-input"
+          type="password"
+          placeholder="Password"
+          value="••••••••"
+        />
+        <button class="auth-btn" onclick="doLogin()">
+          Sign In with College ID
+        </button>
+        <p class="auth-note">
+          🔒 Only @niet.co.in emails are accepted. Your data is secure.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const ITEMS = [
+        {
+          id: "LF001",
+          type: "lost",
+          emoji: "💻",
+          title: "Dell Laptop",
+          loc: "Library",
+          cat: "Electronics",
+          time: "2h ago",
+          tags: ["Black", "Dell XPS", "Charger included"],
+          karma: "+50 pts",
+          highValue: true,
+          desc: "Left near table 12 in reference section. Has a red sticker on lid.",
+          user: "Rahul S.",
+          q: "What sticker is on the lid?",
+        },
+        {
+          id: "LF002",
+          type: "found",
+          emoji: "🎒",
+          title: "Black Backpack",
+          loc: "B-Block Lab",
+          cat: "Bags",
+          time: "4h ago",
+          tags: ["Nike", "Black", "Zipper"],
+          karma: "+20 pts",
+          highValue: false,
+          desc: "Found near lab computer #7. Has multiple compartments.",
+          user: "Priya M.",
+          q: "What brand is the bag?",
+        },
+        {
+          id: "LF003",
+          type: "lost",
+          emoji: "🪪",
+          title: "College ID Card",
+          loc: "Canteen",
+          cat: "ID Cards",
+          time: "6h ago",
+          tags: ["ID Card", "NIET", "2021 batch"],
+          karma: "+15 pts",
+          highValue: false,
+          desc: "Lost during lunch. Enrollment no. partially visible.",
+          user: "Amit K.",
+          q: "",
+        },
+        {
+          id: "LF004",
+          type: "found",
+          emoji: "📱",
+          title: "OnePlus Phone",
+          loc: "KP-II Metro",
+          cat: "Electronics",
+          time: "1h ago",
+          tags: ["OnePlus", "Black", "Cracked screen"],
+          karma: "+50 pts",
+          highValue: true,
+          desc: "Found on the metro platform. Screen is cracked.",
+          user: "Sneha R.",
+          q: "What is the wallpaper?",
+        },
+        {
+          id: "LF005",
+          type: "lost",
+          emoji: "🔑",
+          title: "Key Bundle",
+          loc: "Parking Area",
+          cat: "Keys",
+          time: "3h ago",
+          tags: ["Honda key", "4 keys", "Blue keychain"],
+          karma: "+10 pts",
+          highValue: false,
+          desc: "Honda key + 3 others on blue Doraemon keychain.",
+          user: "Vikram T.",
+          q: "",
+        },
+        {
+          id: "LF006",
+          type: "found",
+          emoji: "📚",
+          title: "DSA Textbook",
+          loc: "Auditorium",
+          cat: "Books",
+          time: "Yesterday",
+          tags: ["Textbook", "Algorithms", "3rd year"],
+          karma: "+10 pts",
+          highValue: false,
+          desc: "Found after the tech event. Name written inside.",
+          user: "Meera J.",
+          q: "",
+        },
+        {
+          id: "LF007",
+          type: "lost",
+          emoji: "🎧",
+          title: "Sony Earphones",
+          loc: "Library",
+          cat: "Electronics",
+          time: "5h ago",
+          tags: ["Sony", "White", "Wireless"],
+          karma: "+30 pts",
+          highValue: false,
+          desc: "White Sony WF earbuds in white case.",
+          user: "Kavya P.",
+          q: "",
+        },
+        {
+          id: "LF008",
+          type: "found",
+          emoji: "👓",
+          title: "Reading Glasses",
+          loc: "Library",
+          cat: "Accessories",
+          time: "2h ago",
+          tags: ["Glasses", "Round frame", "Brown"],
+          karma: "+10 pts",
+          highValue: false,
+          desc: "Round brown-framed glasses on table near window.",
+          user: "Rohit N.",
+          q: "",
+        },
+      ];
+
+      const LEADERBOARD = [
+        {
+          name: "Ananya Singh",
+          dept: "ECE-3",
+          karma: 780,
+          returns: 9,
+          avatar: "AS",
+          color: "#3b6fd4",
+        },
+        {
+          name: "Priya Mehta",
+          dept: "CSE-2",
+          karma: 620,
+          returns: 7,
+          avatar: "PM",
+          color: "#16a34a",
+        },
+        {
+          name: "Rahul Sharma",
+          dept: "CSE-3",
+          karma: 340,
+          returns: 4,
+          avatar: "RS",
+          color: "#f59e0b",
+        },
+        {
+          name: "Vikram Tiwari",
+          dept: "ME-4",
+          karma: 295,
+          returns: 3,
+          avatar: "VT",
+          color: "#dc2626",
+        },
+        {
+          name: "Sneha Rao",
+          dept: "IT-2",
+          karma: 270,
+          returns: 3,
+          avatar: "SR",
+          color: "#7c3aed",
+        },
+        {
+          name: "Meera Joshi",
+          dept: "ECE-2",
+          karma: 240,
+          returns: 3,
+          avatar: "MJ",
+          color: "#0891b2",
+        },
+        {
+          name: "Kavya Patel",
+          dept: "CSE-1",
+          karma: 180,
+          returns: 2,
+          avatar: "KP",
+          color: "#ea580c",
+        },
+        {
+          name: "Amit Kumar",
+          dept: "ME-3",
+          karma: 150,
+          returns: 2,
+          avatar: "AK",
+          color: "#65a30d",
+        },
+        {
+          name: "Rohit Nair",
+          dept: "IT-3",
+          karma: 120,
+          returns: 1,
+          avatar: "RN",
+          color: "#9333ea",
+        },
+        {
+          name: "Pooja Gupta",
+          dept: "CSE-4",
+          karma: 90,
+          returns: 1,
+          avatar: "PG",
+          color: "#db2777",
+        },
+      ];
+
+      let currentStep = 1,
+        reportType = "lost",
+        feedFilter = "all",
+        searchQ = "",
+        locFilter = "",
+        catFilter = "";
+
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        if (name === "home") renderRecentGrid();
+        if (name === "feed") renderFeedGrid();
+        if (name === "leaderboard") renderLeaderboard();
+        if (name === "profile") renderProfile();
+        if (name === "admin") renderAdmin();
+        if (name === "report") {
+          currentStep = 1;
+          renderFormStep();
+        }
+      }
+
+      function showReport(type) {
+        reportType = type;
+        document.getElementById("report-form-title").textContent =
+          type === "lost" ? "Report a Lost Item" : "Report a Found Item";
+        showPage("report");
+      }
+
+      function renderItem(item) {
+        const blurClass = item.highValue ? "high-value-blur" : "";
+        return `<div class="item-card" onclick="openModal('${item.id}')">
+    <div class="item-img" style="font-size:52px;${item.highValue ? "" : ""}">
+      <span class="${blurClass}">${item.emoji}</span>
+      <span class="item-badge ${item.type}">${item.type === "lost" ? "LOST" : "FOUND"}</span>
+      ${item.highValue ? '<span style="position:absolute;bottom:8px;right:8px;background:rgba(220,38,38,.85);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px">🔒 High Value</span>' : ""}
+    </div>
+    <div class="item-body">
+      <div class="item-title">${item.title}</div>
+      <div class="item-loc">📍 ${item.loc}</div>
+      <div class="item-tags">${item.tags
+        .slice(0, 2)
+        .map((t) => `<span class="tag">${t}</span>`)
+        .join("")}</div>
+      <div class="item-meta"><span class="item-time">${item.time}</span><span class="karma-chip">${item.karma}</span></div>
+    </div>
+  </div>`;
+      }
+
+      function renderRecentGrid() {
+        document.getElementById("recent-grid").innerHTML = ITEMS.slice(0, 6)
+          .map(renderItem)
+          .join("");
+      }
+
+      function renderFeedGrid() {
+        let items = ITEMS.filter((i) => {
+          if (feedFilter !== "all" && i.type !== feedFilter) return false;
+          if (locFilter && i.loc !== locFilter) return false;
+          if (catFilter && i.cat !== catFilter) return false;
+          if (
+            searchQ &&
+            !i.title.toLowerCase().includes(searchQ.toLowerCase()) &&
+            !i.tags.join(" ").toLowerCase().includes(searchQ.toLowerCase())
+          )
+            return false;
+          return true;
+        });
+        document.getElementById("feed-grid").innerHTML = items.length
+          ? items.map(renderItem).join("")
+          : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🔍</div><p>No items match your filters.</p></div>';
+      }
+
+      function toggleFeed(type, btn) {
+        feedFilter = type;
+        document
+          .querySelectorAll(".toggle-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFeedGrid();
+      }
+      function filterFeed(q) {
+        searchQ = q;
+        renderFeedGrid();
+      }
+      function filterByLoc(v) {
+        locFilter = v;
+        renderFeedGrid();
+      }
+      function filterByCat(v) {
+        catFilter = v;
+        renderFeedGrid();
+      }
+
+      function openModal(id) {
+        const item = ITEMS.find((i) => i.id === id);
+        if (!item) return;
+        const blurStyle = item.highValue ? "filter:blur(8px)" : "";
+        document.getElementById("modal-box").innerHTML = `
+    <div class="modal-header"><h3>${item.title}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="modal-item-img"><span style="${blurStyle};font-size:64px">${item.emoji}</span>${item.highValue ? '<div class="verify-badge">🔒 Verify to reveal</div>' : ""}</div>
+      <div class="modal-item-title">${item.title}</div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Type</span><span class="modal-detail-val"><span class="item-badge ${item.type}" style="position:static">${item.type.toUpperCase()}</span></span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Location</span><span class="modal-detail-val">📍 ${item.loc}</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Category</span><span class="modal-detail-val">${item.cat}</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Reported</span><span class="modal-detail-val">${item.time} by ${item.user}</span></div>
+      <div class="modal-detail-row"><span class="modal-detail-label">Details</span><span class="modal-detail-val">${item.desc}</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:.5rem">${item.tags.map((t) => `<span class="ai-tag">${t}</span>`).join("")}</div>
+      ${item.highValue && item.q ? `<div class="verify-section"><h4>🔐 Verify Ownership</h4><p class="verify-q">Q: ${item.q}</p><input class="form-input" placeholder="Your answer..." id="verify-ans"><button class="btn-next" style="margin-top:8px;width:100%" onclick="verifyOwner('${id}')">Verify & Reveal</button></div>` : ""}
+      <button class="chat-btn" onclick="closeModal();showPage('chat')">💬 Chat with ${item.type === "lost" ? "Reporter" : "Finder"} — No phone needed</button>
+    </div>`;
+        document.getElementById("modal").style.display = "flex";
+      }
+
+      function verifyOwner(id) {
+        const ans = document.getElementById("verify-ans").value.trim();
+        if (ans.length > 2) {
+          showNotif("✅ Ownership verified! Revealing item details...");
+          document
+            .querySelectorAll(".high-value-blur")
+            .forEach((el) => (el.style.filter = "none"));
+          document.querySelector(".verify-section").innerHTML =
+            '<div style="color:#166534;font-weight:600;font-size:13px">✅ Ownership verified successfully!</div>';
+        } else {
+          showNotif("❌ Incorrect answer. Try again.");
+        }
+      }
+
+      function closeModal(e) {
+        if (!e || e.target === document.getElementById("modal"))
+          document.getElementById("modal").style.display = "none";
+      }
+
+      // FORM STEPS
+      const CATS = [
+        { icon: "💻", name: "Electronics" },
+        { icon: "📚", name: "Books" },
+        { icon: "🪪", name: "ID Cards" },
+        { icon: "🎒", name: "Bags" },
+        { icon: "🔑", name: "Keys" },
+        { icon: "👓", name: "Accessories" },
+        { icon: "👕", name: "Clothing" },
+        { icon: "💊", name: "Medicine" },
+        { icon: "🎵", name: "Musical Instruments" },
+        { icon: "❓", name: "Other" },
+      ];
+      const LOCS = [
+        "Library",
+        "B-Block Lab",
+        "Canteen",
+        "Auditorium",
+        "Sports Ground",
+        "KP-II Metro Station",
+        "Parking Area",
+        "Admin Block",
+        "CSE Department",
+        "Main Gate",
+      ];
+      let selCat = "",
+        aiTagsGenerated = false;
+
+      const stepContent = {
+        1: () =>
+          `<div class="form-group"><div class="form-label">What category best describes the item?</div><div class="cat-grid">${CATS.map((c) => `<div class="cat-btn ${selCat === c.name ? "selected" : ""}" onclick="selectCat('${c.name}',this)"><div class="cat-icon">${c.icon}</div>${c.name}</div>`).join("")}</div></div>`,
+        2: () =>
+          `<div class="form-group"><div class="form-label">Where was it lost/found?</div><select class="form-input"><option value="">Select a location...</option>${LOCS.map((l) => `<option>${l}</option>`).join("")}</select></div><div class="form-group"><div class="form-label">Specific spot (optional)</div><input class="form-input" placeholder="e.g. Near table 12, row 3 computers..."></div><div class="form-group"><div class="form-label">Date & Time (approximate)</div><input class="form-input" type="datetime-local" value="${new Date().toISOString().slice(0, 16)}"></div>`,
+        3: () =>
+          `<div class="form-group"><div class="form-label">Upload a photo</div><div class="upload-zone" onclick="triggerUpload()"><div class="upload-zone-icon">📸</div><p>Tap to upload image</p><p style="font-size:11px;margin-top:4px">JPG, PNG up to 10MB</p></div><input type="file" id="file-input" style="display:none" accept="image/*" onchange="handleUpload(this)"></div>${aiTagsGenerated ? renderAITags() : ""}`,
+        4: () =>
+          `<div class="form-group"><div class="form-label">Item Name / Title</div><input class="form-input" placeholder="e.g. Black Dell Laptop with red sticker" value="${selCat ? selCat + " – " : ""}" ></div><div class="form-group"><div class="form-label">Description</div><textarea class="form-input" placeholder="Colour, brand, distinguishing features, what was inside..."></textarea></div><div class="form-group"><div class="form-label">High-value item?</div><select class="form-input"><option>No – Show image publicly</option><option>Yes – Blur image, require verification</option></select></div><div class="form-group"><div class="form-label">Contact preference</div><select class="form-input"><option>In-app chat only (recommended)</option><option>Show email on post</option></select></div>`,
+      };
+
+      function renderFormStep() {
+        document.getElementById("form-body").innerHTML =
+          stepContent[currentStep]();
+        ["step-1", "step-2", "step-3", "step-4"].forEach((id, i) => {
+          const el = document.getElementById(id);
+          const dot = el.querySelector(".step-dot");
+          if (i + 1 < currentStep) {
+            dot.className = "step-dot done";
+            dot.textContent = "✓";
+          } else if (i + 1 === currentStep) {
+            dot.className = "step-dot active";
+            dot.textContent = i + 1;
+            el.classList.add("active");
+          } else {
+            dot.className = "step-dot pending";
+            dot.textContent = i + 1;
+            el.classList.remove("active");
+          }
+          el.classList.toggle("active", i + 1 === currentStep);
+        });
+        document.getElementById("btn-prev").style.visibility =
+          currentStep > 1 ? "visible" : "hidden";
+        const nextBtn = document.getElementById("btn-next");
+        if (currentStep === 4) {
+          nextBtn.className = "btn-submit";
+          nextBtn.textContent = "Submit Report ✓";
+          nextBtn.onclick = submitForm;
+        } else {
+          nextBtn.className = "btn-next";
+          nextBtn.textContent = "Continue →";
+          nextBtn.onclick = nextStep;
+        }
+      }
+
+      function selectCat(name, el) {
+        selCat = name;
+        document
+          .querySelectorAll(".cat-btn")
+          .forEach((b) => b.classList.remove("selected"));
+        el.classList.add("selected");
+      }
+      function nextStep() {
+        if (currentStep < 4) {
+          currentStep++;
+          renderFormStep();
+        }
+      }
+      function prevStep() {
+        if (currentStep > 1) {
+          currentStep--;
+          renderFormStep();
+        }
+      }
+      function triggerUpload() {
+        document.getElementById("file-input").click();
+      }
+
+      function handleUpload(input) {
+        if (!input.files[0]) return;
+        const zone = document.querySelector(".upload-zone");
+        zone.innerHTML =
+          '<div class="upload-zone-icon">✅</div><p>Image uploaded! Generating AI tags...</p>';
+        const loading = document.createElement("div");
+        loading.className = "ai-loading";
+        loading.innerHTML =
+          '<div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div><span>AI analyzing your image...</span>';
+        zone.parentNode.appendChild(loading);
+        generateAITags(input.files[0], loading);
+      }
+
+      async function generateAITags(file, loadingEl) {
+        try {
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            const base64 = e.target.result.split(",")[1];
+            const mediaType = file.type || "image/jpeg";
+            const resp = await fetch("https://api.anthropic.com/v1/messages", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: "claude-sonnet-4-20250514",
+                max_tokens: 200,
+                messages: [
+                  {
+                    role: "user",
+                    content: [
+                      {
+                        type: "image",
+                        source: {
+                          type: "base64",
+                          media_type: mediaType,
+                          data: base64,
+                        },
+                      },
+                      {
+                        type: "text",
+                        text: 'Analyze this image and generate 4-6 short descriptive tags for a lost-and-found system. Return ONLY a JSON array of strings, no other text. Example: ["Black","Dell Laptop","Red sticker","Charger"]',
+                      },
+                    ],
+                  },
+                ],
+              }),
+            });
+            const data = await resp.json();
+            loadingEl.remove();
+            let tags = ["Uploaded item", "Check details"];
+            try {
+              const txt = data.content[0].text
+                .replace(/```json|```/g, "")
+                .trim();
+              tags = JSON.parse(txt);
+            } catch (e) {}
+            aiTagsGenerated = true;
+            window._aiTags = tags;
+            renderFormStep();
+          };
+          reader.readAsDataURL(file);
+        } catch (ex) {
+          loadingEl.innerHTML =
+            '<span style="color:var(--niet-muted);font-size:12px">⚠ AI tagging unavailable – tags added manually</span>';
+          window._aiTags = ["Item uploaded"];
+          aiTagsGenerated = true;
+          setTimeout(() => renderFormStep(), 500);
+        }
+      }
+
+      function renderAITags() {
+        const tags = window._aiTags || [];
+        return `<div class="ai-tags-box"><div class="ai-tags-title">✨ AI-Generated Tags<span style="font-size:10px;font-weight:400;color:var(--niet-blue-mid)"> · auto-detected from image</span></div><div class="ai-tags-list">${tags.map((t) => `<span class="ai-tag">${t}</span>`).join("")}</div></div>`;
+      }
+
+      function submitForm() {
+        closeModal();
+        document.getElementById("page-report").classList.remove("active");
+        document.getElementById("page-home").classList.add("active");
+        showNotif(
+          "🎉 Your report has been submitted! +15 Karma Points earned.",
+        );
+        renderRecentGrid();
+      }
+
+      // LEADERBOARD
+      function renderLeaderboard() {
+        const top3 = LEADERBOARD.slice(0, 3);
+        const order = [1, 0, 2];
+        const heights = ["160px", "200px", "140px"];
+        document.getElementById("lb-podium").innerHTML = order
+          .map((i, pos) => {
+            const u = top3[i];
+            const medals = ["🥇", "🥈", "🥉"];
+            return `<div class="podium-card ${i === 0 ? "first" : ""}" style="padding-top:${i === 0 ? "1.5rem" : "1rem"}">
+      <div class="podium-rank">${medals[i]}</div>
+      <div class="podium-avatar" style="background:${u.color};color:#fff">${u.avatar}</div>
+      <div class="podium-name">${u.name}</div>
+      <div class="podium-karma">⭐ ${u.karma} pts · ${u.returns} returns</div>
+    </div>`;
+          })
+          .join("");
+        const maxK = LEADERBOARD[0].karma;
+        document.getElementById("lb-list").innerHTML = LEADERBOARD.map(
+          (u, i) => `
+    <div class="lb-row">
+      <div class="lb-rank">#${i + 1}</div>
+      <div class="lb-avatar" style="background:${u.color}20;color:${u.color}">${u.avatar}</div>
+      <div class="lb-info">
+        <div class="lb-name">${u.name}</div>
+        <div class="lb-sub">${u.dept} · ${u.returns} items returned</div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:${Math.round((u.karma / maxK) * 100)}%"></div></div>
+      </div>
+      <div class="lb-karma">⭐ ${u.karma}</div>
+    </div>`,
+        ).join("");
+      }
+
+      // PROFILE
+      function renderProfile() {
+        const myItems = ITEMS.filter((_, i) => i % 3 === 0 || i === 1);
+        const statuses = [
+          "active",
+          "resolved",
+          "pending",
+          "active",
+          "resolved",
+        ];
+        document.getElementById("my-posts").innerHTML = myItems
+          .map(
+            (item, i) => `
+    <div class="my-post-row">
+      <div class="my-post-icon">${item.emoji}</div>
+      <div class="my-post-info">
+        <div class="my-post-title">${item.title}</div>
+        <div class="my-post-sub">📍 ${item.loc} · ${item.time}</div>
+      </div>
+      <span class="status-pill ${statuses[i] || "active"}">${(statuses[i] || "active").charAt(0).toUpperCase() + (statuses[i] || "active").slice(1)}</span>
+    </div>`,
+          )
+          .join("");
+      }
+
+      // ADMIN
+      const adminData = [
+        {
+          id: "LF001",
+          item: "Dell Laptop",
+          user: "rahul@niet.co.in",
+          loc: "Library",
+          status: "pending",
+        },
+        {
+          id: "LF004",
+          item: "OnePlus Phone",
+          user: "sneha@niet.co.in",
+          loc: "KP-II Metro",
+          status: "claimed",
+        },
+        {
+          id: "LF002",
+          item: "Black Backpack",
+          user: "priya@niet.co.in",
+          loc: "B-Block Lab",
+          status: "verified",
+        },
+        {
+          id: "LF006",
+          item: "DSA Textbook",
+          user: "meera@niet.co.in",
+          loc: "Auditorium",
+          status: "resolved",
+        },
+        {
+          id: "LF003",
+          item: "College ID Card",
+          user: "amit@niet.co.in",
+          loc: "Canteen",
+          status: "pending",
+        },
+      ];
+      function renderAdmin() {
+        const statusColors = {
+          pending: "#fef3c7;color:#92400e",
+          claimed: "#e8effc;color:#1a3a6e",
+          verified: "#dcfce7;color:#166534",
+          resolved: "#f1f5f9;color:#475569",
+        };
+        document.getElementById("admin-rows").innerHTML = adminData
+          .map(
+            (r) => `
+    <div class="admin-row">
+      <div class="col-id">${r.id}</div>
+      <div class="col-item">${r.item}</div>
+      <div class="col-user">${r.user}</div>
+      <div class="col-loc">📍 ${r.loc}</div>
+      <div class="col-status"><span class="status-pill" style="background:${(statusColors[r.status] || "#e5e7eb;color:#374151").split(";color:")[0]};color:${(statusColors[r.status] || "").split(";color:")[1] || "#374151"}">${r.status}</span></div>
+      <div class="col-actions">
+        ${r.status === "pending" ? `<button class="action-btn approve" onclick="adminAction(this,'approve')">✓</button><button class="action-btn reject" onclick="adminAction(this,'reject')">✕</button>` : `<button class="action-btn resolve" onclick="adminAction(this,'resolve')">Mark Done</button>`}
+      </div>
+    </div>`,
+          )
+          .join("");
+      }
+      function adminAction(btn, action) {
+        const row = btn.closest(".admin-row");
+        btn.textContent = "✓ Done";
+        btn.disabled = true;
+        btn.style.opacity = ".5";
+        showNotif(
+          action === "approve"
+            ? "✅ Post approved successfully"
+            : action === "reject"
+              ? "❌ Post rejected"
+              : "✅ Item marked as returned",
+        );
+      }
+
+      // CHAT
+      function sendMsg() {
+        const input = document.getElementById("chat-input");
+        const text = input.value.trim();
+        if (!text) return;
+        const msgs = document.getElementById("chat-messages");
+        const div = document.createElement("div");
+        div.className = "msg sent";
+        div.innerHTML = text + '<div class="msg-time">Just now</div>';
+        msgs.appendChild(div);
+        input.value = "";
+        msgs.scrollTop = msgs.scrollHeight;
+        setTimeout(() => {
+          const reply = document.createElement("div");
+          reply.className = "msg recv";
+          reply.innerHTML =
+            'Got it, thanks! See you soon. 😊<div class="msg-time">Just now</div>';
+          msgs.appendChild(reply);
+          msgs.scrollTop = msgs.scrollHeight;
+        }, 1200);
+      }
+
+      // NOTIFICATION
+      function showNotif(msg) {
+        const n = document.getElementById("notif-toast");
+        document.getElementById("notif-text").textContent = msg;
+        n.style.display = "flex";
+        clearTimeout(n._t);
+        n._t = setTimeout(() => (n.style.display = "none"), 4000);
+      }
+
+      function doLogin() {
+        const email = document
+          .getElementById("auth-email")
+          .value.trim()
+          .toLowerCase();
+        if (!email.endsWith("@niet.co.in")) {
+          showNotif("❌ Only @niet.co.in emails are allowed");
+          return;
+        }
+        document.getElementById("auth-gate").style.display = "none";
+        showNotif("👋 Welcome back, Rahul! You have 2 new matches.");
+        renderRecentGrid();
+      }
+
+      // Init
+      setTimeout(() => {
+        showNotif("🔔 New match: A black backpack was found near B-Block Lab!");
+      }, 5000);
+    </script>
+  </body>
+</html>
